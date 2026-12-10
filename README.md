@@ -49,7 +49,7 @@ Trade deadlines are entry-specific. The most common mistake by tools and people 
 
 This is a free tool and general information, not legal advice and not customs brokerage. Using it does not create an attorney-client relationship. Its output is a screen, not advice; a person must review it before relying on it.
 
-Not legal advice, not customs brokerage, not classification. Any HTS information is general and for planning; the classification used on a specific entry is determined by the importer's licensed customs broker. If legal services are requested, they are provided only by **Bandi & Associates PLLC**, a New York law firm, after a conflicts check and a separate written engagement; its responsible attorney, Di Ban, Esq. (eclbk_legal@ahs.us.com), also founded and operates PlaudeAPI. PlaudeAPI receives no share of legal fees.
+Not legal advice, not customs brokerage, not classification. Any HTS information is general and for planning; the classification used on a specific entry is determined by the importer's licensed customs broker. If legal services are requested, they are provided only by **Bandi Mori & Minamoto LLP**, a New York law firm, after a conflicts check and a separate written engagement; its responsible attorney, Peter Zhang, Esq. (peter.zhang@bandimori.com), also founded and operates PlaudeAPI. PlaudeAPI receives no share of legal fees.
 
 ## Licence
 

@@ -19,10 +19,10 @@ from urllib.parse import urljoin
 BASE = "https://plaudeapi.com"
 OUT = Path(__file__).resolve().parent.parent / "src" / "plaudeapi_trade_mcp" / "snapshot.json"
 
-FIRM = "Bandi & Associates PLLC"
+FIRM = "Bandi Mori & Minamoto LLP"
 DISCLAIMER = (
     "General information only, not legal advice. Using this server does not create an "
-    "attorney-client relationship. Published by Bandi & Associates PLLC."
+    "attorney-client relationship. Published by Bandi Mori & Minamoto LLP."
 )
 FREE_CHECK_URL = f"{BASE}/trade/"
 DIAGNOSTIC_URL = f"{BASE}/trade/#diagnostic"

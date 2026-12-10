@@ -9,7 +9,7 @@ description = "Read-only, public-facts-only MCP server for PlaudeAPI Trade. Gene
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
-authors = [{ name = "Bandi & Associates PLLC" }]
+authors = [{ name = "Bandi Mori & Minamoto LLP" }]
 dependencies = ["mcp>=2.3.0,<3", "pydantic>=2"]
 
 [project.optional-dependencies]
