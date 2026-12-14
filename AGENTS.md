@@ -4,7 +4,7 @@ Instructions for people and coding agents that change this repository. They are 
 
 ## What this repository is
 
-One prose skill (`skills/us-import-risk-screen/SKILL.md`, with `references/ALIGNMENT.md`), replayable fixtures (`conformance/`), eval files generated from them (`evals/`), and a Claude plugin and marketplace manifest (`.claude-plugin/`). It is a free, fail-closed preliminary screen of a U.S. import situation: general information, not legal advice. Outside `mcp/` there is no build, no test runner, no CI and no runtime dependency, and none may be added without the maintainer's explicit decision. `mcp/` is a separately installed Python package (optional public-facts MCP server, own `pyproject.toml` and tests, versioned 0.1.0 independently of the plugin); the plugin does not load it. `scripts/gen_evals.py` is a maintainer tool (Python 3 and PyYAML on the maintainer's machine); no hook or plugin component runs it.
+One prose skill (`skills/us-import-risk-screen/SKILL.md`, with `references/ALIGNMENT.md`), replayable fixtures (`conformance/`), eval files generated from them (`evals/`), and a Claude plugin and marketplace manifest (`.claude-plugin/`). It is a free, fail-closed preliminary screen of a U.S. import situation: general information, not legal advice. Outside `mcp/` there is no build, no test runner and no runtime dependency. The one CI workflow is `.github/workflows/alignment-pin.yml`: it runs `python3 scripts/repin_alignment.py --check` and installs nothing. Do not add another workflow, runner or dependency without the maintainer's explicit decision. `mcp/` is a separately installed Python package (optional public-facts MCP server, own `pyproject.toml` and tests, versioned 0.1.0 independently of the plugin); the plugin does not load it. `scripts/gen_evals.py` and `scripts/repin_alignment.py` are maintainer tools (Python 3 on PATH; gen_evals also needs PyYAML on the maintainer's machine); no hook or plugin component runs them.
 
 Do not put a `CLAUDE.md` in the plugin root (Claude Code does not load it for a plugin and warns about it). Cross-tool instructions live here.
 
@@ -23,7 +23,7 @@ Do not put a `CLAUDE.md` in the plugin root (Claude Code does not load it for a 
 ## Verification (see `VERIFY.md`)
 
 1. Tier 1, static checks: shell, `git`, `curl`, Python 3. Run from the repository root.
-2. Tier 2, alignment pin: needs the maintainer's private production checkout; skip if you do not have it and say so.
+2. Tier 2, alignment pin: `python scripts/repin_alignment.py` against the maintainer's private production checkout; skip if you do not have it and say so. CI runs `--check` against the committed manifest only.
 3. Tier 3, replay of `conformance/cases.yaml`: 26 cases, three independent runs, graded by a context that did not write the fixtures or the outputs.
 4. Tier 4, periodic revalidation against primary sources.
 5. Plugin manifest: `claude plugin validate .` (four warnings about directory-listing URL fields appear on Claude Code older than 2.1.281).
