@@ -1,11 +1,11 @@
 # VERIFY — how this repository is checked (written 2026-09-21 for skill version 0.3.0; paths updated for 0.5.0)
 
-This repository contains a prose skill and replayable fixtures. **Outside the separately installed `mcp/` package (own tests: `pip install ".[test]"` and `pytest` in `mcp/`) there is no test runner, no CI, no dependency and no runtime in this repository, and nothing here detects drift automatically.** Tier 1 uses only a POSIX shell, `git`, `curl` and a Python 3 interpreter on PATH (`python3` or `python`); nothing is installed. Verification is four distinct activities; a report must say which of them were performed.
+This repository contains a prose skill and replayable fixtures. **Outside the separately installed `mcp/` package (own tests: `pip install ".[test]"` and `pytest` in `mcp/`) there is no test runner, no dependency and no runtime.** The one CI job (`.github/workflows/alignment-pin.yml`) runs `python3 scripts/repin_alignment.py --check`. It installs nothing and does not read private knowledge-pop. It fails when `references/ALIGNMENT.md` and `references/pin-manifest.txt` disagree. Upstream drift is still Tier 2, on a machine that has the checkout. Tier 1 uses only a POSIX shell, `git`, `curl` and a Python 3 interpreter on PATH (`python3` or `python`); nothing is installed. Verification is four distinct activities; a report must say which of them were performed.
 
 | Tier | What it proves | Who / how | Automatic? |
 |---|---|---|---|
 | 1. Static metadata checks | the skill's own metadata is well-formed and not expired | shell commands below | no (commands are run by a person or an agent) |
-| 2. Source / alignment-pin verification | the production files the skill was aligned against are byte-identical to the pinned baseline | `git hash-object` in the private `knowledge-pop` working tree (founder / maintainer only) | no |
+| 2. Source / alignment-pin verification | the production files the skill was aligned against are byte-identical to the pinned baseline | `scripts/repin_alignment.py` in the private `knowledge-pop` checkout (founder / maintainer). CI compares the pin to the committed manifest only | manifest only; not production |
 | 3. Human / model replay of `conformance/cases.yaml` | the prose, when followed, still produces the expected screens | a person, or a model applying SKILL.md, N = 3 independent runs | no |
 | 4. Run-Q revalidation (every ≤ 90 days, or on a trigger event) | law, guide and production are still what the skill says | founder + attorney review of primary sources; re-pin; re-replay | no |
 
@@ -63,16 +63,24 @@ V5=$(grep -oE '"version": *"[0-9.]+"' .claude-plugin/marketplace.json | grep -oE
 Pass = 1a prints `1a clean`, 1b prints `exit 1`, 1c prints `STATUS OK`, 1d prints `http 200` with title hits ≥ 1 and `timeline http 200`, 1e and 1f print `versions match` (1f also compares `plugin.json`, `marketplace.json` and `references/ALIGNMENT.md`), 1g prints `evals match cases.yaml`. (Path existence is proven by Tier 2: `git rev-parse master:<path>` fails on a missing path and Tier 2 exits non-zero.)
 
 ## Tier 2 — alignment-pin verification (maintainer only; the repo is private)
+
+`scripts/repin_alignment.py` is the writer. The file list stays in `references/ALIGNMENT.md` (the only list). The script reads each committed blob id with `git rev-parse <commit>:<path>` in the private knowledge-pop checkout — the same id `git hash-object` would compute on an LF checkout — and writes `references/ALIGNMENT.md` and `references/pin-manifest.txt`. It does not bump `version`, edit `CHANGELOG.md` or record a replay.
+
 ```bash
-KP="${KP:-../knowledge-pop}"          # path to your private knowledge-pop checkout (override with KP=...)
-echo "knowledge-pop master: $(git -C "$KP" rev-parse master)   (informational; the pin is by content hash, not by commit)"
-# the file list is read from references/ALIGNMENT.md so that file stays the only list; a missing path makes rev-parse fail and the loop exit 1
-grep -oE '^    (src|scripts|content|public)/[^:]+' skills/us-import-risk-screen/references/ALIGNMENT.md | tr -d ' ' | grep . | while read -r f; do
-  hash=$(git -C "$KP" rev-parse --verify --quiet "master:$f") || { echo "MISSING IN PRODUCTION: $f"; exit 1; }
-  echo "$hash  $f"   # committed blob id: independent of core.autocrlf rewriting the working tree (git hash-object on a CRLF-converted checkout would differ)
-done || exit 1
+KP="${KP:-../knowledge-pop}" python3 scripts/repin_alignment.py
+# Move the pin only after reading the diff of the changed file(s):
+# KP=../knowledge-pop python3 scripts/repin_alignment.py --commit <full sha>
 ```
-Compare each hash with `aligned_with_production` in `references/ALIGNMENT.md`. Any mismatch = **DRIFT CANDIDATE**: the skill is not wrong yet, but it is no longer aligned at a known baseline. Action: read the diff of the changed file(s), replay Tier 3, then either re-pin (update the hashes, bump `version` in all five places Tier 1f compares, add a `conformance/RUNS.md` entry) or mark the skill `STALE — DO NOT RELY` in SKILL.md (Currency section) and `references/ALIGNMENT.md` until fixed. A new `public/data/trade/latest.json` vintage is a `revalidate_on_event` trigger even if the compiled files are unchanged.
+
+GitHub Actions on this public repository cannot read private knowledge-pop (the workflow's `GITHUB_TOKEN` is this repo only, and the workflow sets no secret). CI runs:
+
+```bash
+python3 scripts/repin_alignment.py --check
+```
+
+That exits 1 when the blob ids or the commit in `ALIGNMENT.md` and `pin-manifest.txt` differ, and the message says to run `python scripts/repin_alignment.py`. With `KP` set to a checkout, `--check` also compares each id to that commit and to `master`. A mismatch with `master` is a **DRIFT CANDIDATE**: the skill is not wrong yet, but it is no longer aligned at a known baseline. Action: read the diff of the changed file(s), replay Tier 3, then either re-pin (`--commit` of the sha you read, bump `version` in all five places Tier 1f compares, add a `conformance/RUNS.md` entry) or mark the skill `STALE — DO NOT RELY` in SKILL.md (Currency section) and `references/ALIGNMENT.md` until fixed. A new `public/data/trade/latest.json` vintage is a `revalidate_on_event` trigger even if the compiled files are unchanged.
+
+CI proves the two committed records were written together. It does not prove knowledge-pop `master` still matches. That still needs the private checkout.
 
 ## Tier 3 — replay protocol for `conformance/cases.yaml`
 - Operator: a person, or a model. Record the model name and version (e.g. `claude-opus-5`), the sampling setting where controllable (temperature 0 preferred; if the host does not expose it, record "host default"), the date, and the skill `version`.
@@ -86,4 +94,4 @@ Compare each hash with `aligned_with_production` in `references/ALIGNMENT.md`. A
 Run-Q is the *review cadence* (every ≤ 90 days); `revalidate_by` (review + 180 days) is the *hard ceiling* after which Tier 1c marks the skill STALE even if no Run-Q happened. A skill 120 days past review is therefore "overdue for Run-Q" but not yet STALE; both statements are true and refer to different things. Every ≤ 90 days, and immediately on any `revalidate_on_event` trigger: re-read every authority under "Key facts" from the primary source; re-run Tiers 1–3; update `last_primary_source_review`, `revalidate_by` and the pin; bump `version`; record the review in `conformance/RUNS.md`. If any authority changed, mark the skill `STALE — DO NOT RELY` until the attorney re-approves the "Key facts" and the worked example.
 
 ## What this file does not claim
-No automatic drift detection, no executable tests, a replay that passes today does not show the law is current tomorrow; for what the pin proves, see the `limitation` field in `references/ALIGNMENT.md`.
+CI does not read knowledge-pop, so it does not detect upstream drift. There is no executable test of the skill prose. A replay that passes today does not show the law is current tomorrow; for what the pin proves, see the `limitation` field in `references/ALIGNMENT.md`.
