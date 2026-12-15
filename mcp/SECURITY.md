@@ -1,6 +1,6 @@
 # Security note: PlaudeAPI Trade public-facts MCP server
 
-Scope: this server serves public facts only. It is general information, not legal advice, and using it creates no attorney-client relationship. Published by Bandi & Associates PLLC.
+Scope: this server serves public facts only. It is general information, not legal advice, and using it creates no attorney-client relationship. Published by Bandi Mori & Minamoto LLP.
 
 ## What it cannot do, by construction
 - No free-text input. Every tool parameter is a JSON Schema `enum` (a guide slug) or absent, and each input schema declares `additionalProperties: false`, so a conforming client has no field in which to send facts about a matter. The server does not itself reject undeclared extra arguments; it ignores them and never reads or stores them. A test (`test_inputs_are_enums_only_no_free_text`) fails the build if a free-text parameter is added.
