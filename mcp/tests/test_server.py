@@ -81,7 +81,7 @@ def test_every_result_carries_disclaimer_firm_date_and_next_step(tool, args):
     s = r.structured_content
     assert "not legal advice" in s["disclaimer"]
     assert "attorney-client relationship" in s["disclaimer"]
-    assert s["attribution"] == "Bandi & Associates PLLC"
+    assert s["attribution"] == "Bandi Mori & Minamoto LLP"
     assert s["snapshot_generated"]
     assert s["verified"] or s["updated"] or tool == "list_guides"
     assert 0 <= s["age_days"] <= 3 and s["stale"] is False
@@ -183,6 +183,6 @@ def test_no_resources_prompts_or_write_surface():
 
 def test_snapshot_shape():
     snap = load_snapshot()
-    assert snap["firm"] == "Bandi & Associates PLLC"
+    assert snap["firm"] == "Bandi Mori & Minamoto LLP"
     assert {g["slug"] for g in snap["guides"]} >= {"foreign-ior", "ieepa-refund", "cf28", "eu"}
     assert not any("pricing" in k for k in snap)

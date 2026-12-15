@@ -4,7 +4,7 @@ description: Use this skill when a person who sells into or imports into the Uni
 license: MIT
 metadata:
   version: "0.5.2"
-  author: "Bandi & Associates PLLC"
+  author: "Bandi Mori & Minamoto LLP"
   last-primary-source-review: "2026-11-16"
   revalidate-by: "2027-05-15"
 ---

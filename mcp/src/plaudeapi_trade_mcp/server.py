@@ -20,7 +20,7 @@ SNAPSHOT_PATH = Path(__file__).with_name("snapshot.json")
 INSTRUCTIONS = (
     "Public facts about U.S. import rules from the free guides at https://plaudeapi.com/trade/guides/. "
     "Tools take no free text and keep nothing. General information only, not legal advice; "
-    "no attorney-client relationship. The firm advises on United States law only. Published by Bandi & Associates PLLC."
+    "no attorney-client relationship. The firm advises on United States law only. Published by Bandi Mori & Minamoto LLP."
 )
 
 # Guides whose page has a Primary authorities section (the eu guide has none yet).

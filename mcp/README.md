@@ -3,7 +3,7 @@
 
 A read-only [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) server (revision 2026-07-28, official Python SDK `mcp` 2.x). It serves dates, sources and guide links from the free guides at [plaudeapi.com/trade/guides](https://plaudeapi.com/trade/guides/). It accepts no user facts and stores nothing.
 
-General information only, not legal advice. Using it does not create an attorney-client relationship. Published by Bandi & Associates PLLC. Every answer points to the free check at <https://plaudeapi.com/trade/> or the US$495 Trade diagnostic described on the public site.
+General information only, not legal advice. Using it does not create an attorney-client relationship. Published by Bandi Mori & Minamoto LLP. Every answer points to the free check at <https://plaudeapi.com/trade/> or the US$495 Trade diagnostic described on the public site.
 
 ## Tools
 
@@ -13,7 +13,7 @@ General information only, not legal advice. Using it does not create an attorney
 | `get_rule_dates` | `guide`: `foreign-ior` or `ieepa-refund` | The dated milestones the guide publishes, each with its source citation (for example the foreign importer-of-record rule: effective 2027-01-05, FR Doc. 2026-22735) |
 | `get_sources` | `guide`: `foreign-ior`, `ieepa-refund` or `cf28` (`eu` has no Primary authorities section yet) | The primary authorities the guide cites, with links, and the date they were read |
 
-Every result carries the disclaimer, `attribution` ("Bandi & Associates PLLC"), `verified` / `updated` dates, `snapshot_generated`, `age_days` and `stale` (over 14 days; a stale result starts with a notice line), and `next_step` links. Results have an `outputSchema` and a matching text copy. All tools are annotated read-only, non-destructive, idempotent, closed-world. Inputs are enums only, so a client cannot submit facts about a matter. See [SECURITY.md](SECURITY.md).
+Every result carries the disclaimer, `attribution` ("Bandi Mori & Minamoto LLP"), `verified` / `updated` dates, `snapshot_generated`, `age_days` and `stale` (over 14 days; a stale result starts with a notice line), and `next_step` links. Results have an `outputSchema` and a matching text copy. All tools are annotated read-only, non-destructive, idempotent, closed-world. Inputs are enums only, so a client cannot submit facts about a matter. See [SECURITY.md](SECURITY.md).
 
 Dates are as the guides publish them; rules change. Check the primary source before relying on a date.
 
